@@ -57,9 +57,10 @@ def _process_list(
     variables["doc"]._insert(context, [])
 
     def _process():
+        skipped_entries = 0
         for i, item in enumerate(yaml_value):
             _context = Context(context)
-            _context.rendered.append(i)
+            _context.rendered.append(i - skipped_entries)
 
             if isinstance(item, dict) and "<" in item:
                 if len(item) == 1:
@@ -89,6 +90,8 @@ def _process_list(
                     variables["doc"]._insert(_context, value)
                 if value is not SKIP:
                     yield value
+                else:
+                    skipped_entries += 1
 
     return list(_process())
 

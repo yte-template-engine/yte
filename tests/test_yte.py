@@ -611,6 +611,16 @@ def test_skip_in_list():
     assert result == {"foo": ["bar"]}
 
 
+def test_skip_conditional_before_dict():
+    result = _process("""
+    foo:
+        - ?if True:
+            ?SKIP
+        - foo2: bar
+    """)
+    assert result == {"foo": [{"foo2": "bar"}]}
+
+
 def test_merge_nested_list_loop():
     result = _process(
         """
