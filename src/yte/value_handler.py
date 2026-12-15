@@ -1,43 +1,53 @@
 from typing import Any
+from sys import modules
 
 
-try:
-    import numpy as np
+def _scalar(value):
+    return value
 
-    def _handle_numpy_str(value):
-        if isinstance(value, np.str_):
-            return str(value)
-        return value
 
-    def _handle_numpy_array(value):
-        if isinstance(value, np.ndarray):
-            return value.tolist()
-        return value
+def _detect_numpy_import():
+    if "numpy" in modules:
+        import numpy as np  # type: ignore
 
-except ImportError:
+        def numpy_scalar(value):
+            if isinstance(value, np.ndarray):
+                return value.tolist()
+            if isinstance(value, np.generic):
+                return value.item()
+            return value
 
-    def _handle_numpy_str(value):
-        return value
+        def blank():
+            pass
 
-    def _handle_numpy_array(value):
-        return value
+        global scalar, detect_numpy_import
+        scalar = numpy_scalar
+        detect_numpy_import = blank
+
+
+scalar = _scalar
+detect_numpy_import = _detect_numpy_import
 
 
 class ValueHandler:
+
     def postprocess(self, value: Any) -> Any:
+        detect_numpy_import()
+        return self._postprocess(value)
+
+    def _postprocess(self, value: Any) -> Any:
         if isinstance(value, list):
-            return list(map(self.postprocess, value))
+            return list(map(self._postprocess, value))
         elif isinstance(value, dict):
             return {
-                self.postprocess(key): self.postprocess(value)
+                self._postprocess(key): self._postprocess(value)
                 for key, value in value.items()
             }
         else:
             return self.postprocess_atomic_value(value)
 
     def postprocess_atomic_value(self, value: Any) -> Any:
-        value = _handle_numpy_array(value)
-        if isinstance(value, list):
-            return list(map(_handle_numpy_str, value))
-        else:
-            return _handle_numpy_str(value)
+        value = scalar(value)
+        if isinstance(value, (list, dict)):
+            return self._postprocess(value)
+        return value
