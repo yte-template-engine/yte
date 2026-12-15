@@ -34,7 +34,7 @@ dev = [
 ]
 
 [tool.coverage.run]
-omit = [".*", "*/site-packages/*"]
+omit = [".*", "*/site-packages/*", "tests/test_yte.py"]
 
 [tool.coverage.report]
 # exclude CLI handling lines. They cannot be captured properly by coverage, but we have a testcase for them.
