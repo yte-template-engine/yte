@@ -2,6 +2,7 @@ import builtins
 import importlib
 import json
 from pathlib import Path
+import sys
 import tempfile
 import yte
 import yte.cli
@@ -575,7 +576,12 @@ def test_numpy_2d_array():
 
 
 def test_numpy_missing(monkeypatch):
+    # Simulate numpy being unavailable
     monkeypatch.setattr("builtins.__import__", monkey_no_numpy)
+    # temporarily remove numpy from sys.modules if it exists
+    orig_numpy = sys.modules.get("numpy")
+    if "numpy" in sys.modules:
+        del sys.modules["numpy"]
     importlib.reload(yte.value_handler)
 
     result = _process(
@@ -594,6 +600,10 @@ def test_numpy_missing(monkeypatch):
     assert result == {
         "foo": {"bar": ["a", "b", "c"], "baz": 5, "buz": {"a": 1, "b": 2}}
     }
+    # restore numpy in sys.modules if it was originally present
+    if orig_numpy is not None:
+        sys.modules["numpy"] = orig_numpy
+    importlib.reload(yte.value_handler)
 
 
 def test_skip_in_list():
