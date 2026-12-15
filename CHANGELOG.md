@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.9.5](https://github.com/yte-template-engine/yte/compare/v1.9.4...v1.9.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* fix crashes with SKIP and dicts ([#73](https://github.com/yte-template-engine/yte/issues/73)) ([48fe587](https://github.com/yte-template-engine/yte/commit/48fe5878e74224c7bcce46e9d445f8d835e471a7))
+* store exception message in attribute ([4d87cb2](https://github.com/yte-template-engine/yte/commit/4d87cb2c48ba00f8aaa39da9dd23061b8d0aced7))
+
+
+### Performance Improvements
+
+* check numpy only if required ([#74](https://github.com/yte-template-engine/yte/issues/74)) ([1c30b07](https://github.com/yte-template-engine/yte/commit/1c30b07ece705adeb320a4ce45cd778e3878d98e))
+
+
+### Documentation
+
+* Fix variable 'c' to 'd' in dpath example ([#71](https://github.com/yte-template-engine/yte/issues/71)) ([b5455a7](https://github.com/yte-template-engine/yte/commit/b5455a728ad2b6bbdb9e397623bdd1e3a2630644))
+
 ## [1.9.4](https://github.com/yte-template-engine/yte/compare/v1.9.3...v1.9.4) (2025-11-27)
 
 
