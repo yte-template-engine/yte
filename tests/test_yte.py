@@ -612,12 +612,14 @@ def test_skip_in_list():
 
 
 def test_skip_conditional_before_dict():
-    result = _process("""
+    result = _process(
+        """
     foo:
         - ?if True:
             ?SKIP
         - foo2: bar
-    """)
+    """
+    )
     assert result == {"foo": [{"foo2": "bar"}]}
 
 
