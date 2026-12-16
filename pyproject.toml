@@ -51,3 +51,9 @@ fail_under = 100
 [build-system]
 requires = ["uv_build"]
 build-backend = "uv_build"
+[tool.codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+skip = '.git,.gitignore,.gitattributes'
+check-hidden = true
+# ignore-regex = ''
+# ignore-words-list = ''
